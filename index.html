@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffecd2, #fcb69f, #ff9a9e, #fad0c4, #ffd1ff, #a18cd1, #fbc2eb);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: float 10s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 40px rgba(255,182,193,0.4);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .typing-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            display: inline-block;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background: #fff;
+            animation: blink 0.7s infinite;
+            margin-left: 5px;
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .btn-surprise {
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #f093fb, #f5576c, #ff6b9d);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.5), 0 0 20px rgba(255,255,255,0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-surprise::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.8), 
+                transparent);
+            animation: electricPulse 2s infinite;
+        }
+
+        .btn-surprise::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn-surprise:hover::after {
+            width: 400px;
+            height: 400px;
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.7), 
+                        0 0 30px rgba(255,255,255,0.5),
+                        0 0 50px rgba(255,105,180,0.4);
+            animation: electricShake 0.3s ease;
+        }
+
+        @keyframes electricPulse {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        @keyframes electricShake {
+            0%, 100% { transform: scale(1.05) translateX(0); }
+            25% { transform: scale(1.05) translateX(-2px); }
+            75% { transform: scale(1.05) translateX(2px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .btn-surprise:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .photo-frame {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 15px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(255,105,180,0.4), 0 0 50px rgba(255,255,255,0.3), inset 0 0 30px rgba(255,255,255,0.2);
+            margin-bottom: 2rem;
+            animation: photoFloat 3s ease-in-out infinite, photoGlow 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes photoFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes photoGlow {
+            0%, 100% { box-shadow: 0 20px 60px rgba(255,105,180,0.4), 0 0 50px rgba(255,255,255,0.3); }
+            50% { box-shadow: 0 25px 70px rgba(255,105,180,0.6), 0 0 80px rgba(255,192,203,0.5); }
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message-box {
+            max-width: 700px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(255,105,180,0.3), 0 0 50px rgba(255,255,255,0.2);
+            text-align: center;
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .message-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #f5576c;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-box p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .gallery {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 2rem 0;
+            max-width: 90%;
+        }
+
+        .gallery-item {
+            min-width: 300px;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: #fff;
+            padding: 2rem 1rem 1rem;
+            font-size: 1rem;
+        }
+
+        .hearts-falling {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: fall 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% { 
+                top: -10%; 
+                opacity: 1;
+            }
+            100% { 
+                top: 110%; 
+                opacity: 0;
+            }
+        }
+
+        .btn-hug {
+            margin-top: 2rem;
+            padding: 1.5rem 4rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b9d, #c06c84);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(192, 108, 132, 0.5);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hug::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255,255,255,0.8), 
+                transparent);
+            animation: electricPulse 2s infinite;
+        }
+
+        .btn-hug:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(192, 108, 132, 0.7),
+                        0 0 30px rgba(255,255,255,0.5),
+                        0 0 50px rgba(255,105,180,0.4);
+            animation: electricShake 0.3s ease;
+        }
+
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup.show {
+            display: flex;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: popupAppear 0.5s ease;
+        }
+
+        @keyframes popupAppear {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-dots {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #fff;
+            transform: scale(1.5);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .typing-text { font-size: 1.8rem; }
+            .message-box { padding: 2rem; }
+            .message-box h2 { font-size: 2rem; }
+            .photo-frame { width: 250px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animated"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="music-control" id="musicControl" onclick="toggleMusic()">🎵</div>
+    
+    <div class="nav-dots" id="navDots"></div>
+
+    <!-- Section 1: Opening -->
+    <section class="section active" id="section1">
+        <h1>Happy Birthday, My Love 💖</h1>
+        <div class="typing-text" id="typingName"></div>
+        <button class="btn-surprise" onclick="nextSection(2)">Klik untuk melihat kejutan 🎁</button>
+    </section>
+
+    <!-- Section 2: Greeting -->
+    <section class="section" id="section2">
+        <div class="photo-frame">
+            <img src="2.jpeg" alt="Foto Pacar" id="photoMain">
+        </div>
+        <div class="message-box">
+            <h2>Selamat Ulang Tahun, Putri Hikmawati 💕</h2>
+            <p>Terima kasih sudah hadir dalam hidupku. Kamu adalah senyumku, bahagiaku, dan doaku. Semoga semua impianmu tercapai, dan aku selalu ada di setiap langkahmu 🤍</p>
+        </div>
+        <button class="btn-surprise" onclick="nextSection(3)" style="margin-top: 2rem;">Lihat Kenangan Kita 💝</button>
+    </section>
+
+    <!-- Section 3: Gallery -->
+    <section class="section" id="section3">
+        <h1>Kenangan Indah Kita</h1>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="4.jpeg" alt="Kenangan 1">
+                <div class="gallery-caption">Momen pertama kita bersama 💕</div>
+            </div>
+            <div class="gallery-item">
+                <img src="5.jpeg" alt="Kenangan 2">
+                <div class="gallery-caption">Saat kita kepantai bersama 😊</div>
+            </div>
+            <div class="gallery-item">
+                <img src="6.jpeg" alt="Kenangan 3">
+                <div class="gallery-caption">Kebersamaan yang tak terlupakan 🌟</div>
+            </div>
+             <div class="gallery-item">
+                <img src="1.jpeg" alt="Kenangan 1">
+                <div class="gallery-caption">Momen pertama kita bersama 💕</div>
+            </div>
+            <div class="gallery-item">
+                <img src="2.jpeg" alt="Kenangan 2">
+                <div class="gallery-caption">Saat kita tertawa bersama 😊</div>
+            </div>
+            <div class="gallery-item">
+                <img src="3.jpeg" alt="Kenangan 3">
+                <div class="gallery-caption">Kebersamaan yang tak terlupakan 🌟</div>
+            </div>
+        </div>
+        <button class="btn-surprise" onclick="nextSection(4)" style="margin-top: 2rem;">Lanjut 💖</button>
+    </section>
+
+    <!-- Section 4: Prayer -->
+    <section class="section" id="section4">
+        <div class="hearts-falling" id="heartsFalling"></div>
+        <div class="message-box">
+            <h2>Doa & Harapanku 🙏</h2>
+            <p>Aku berdoa semoga kamu selalu sehat, bahagia, dan dilindungi Tuhan. Terima kasih sudah menjadi bagian terindah dalam hidupku. Semoga tahun ini membawa lebih banyak kebahagiaan dan kesuksesan untukmu 🤍</p>
+        </div>
+        <button class="btn-surprise" onclick="nextSection(5)" style="margin-top: 2rem;">Pesan Terakhir 💝</button>
+    </section>
+
+    <!-- Section 5: Closing -->
+    <section class="section" id="section5">
+        <h1 style="font-size: 4rem;">I Love You</h1>
+        <h1 style="font-size: 3rem;">Today & Forever 💖</h1>
+        <button class="btn-hug" onclick="showPopup()">Peluk Aku 🤍</button>
+    </section>
+
+    <!-- Popup -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <h2>🤗💕🤗</h2>
+            <p style="font-size: 1.5rem; color: #fff; margin: 1rem 0;">Pelukan hangat untukmu, Sayang!</p>
+            <p style="font-size: 1.2rem; color: #fff;">Love you to the moon and back! 🌙✨</p>
+            <button class="btn-surprise" onclick="closePopup()" style="margin-top: 2rem;">Close 💖</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="YTDown.com_YouTube_Tulus-Monokrom-Lirik-Lagu-Lyrics_Media_8zvxqKhWE9o_008_128k (1).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Typing animation for name
+        const nameText = "Putri Hikmawati";
+        const typingElement = document.getElementById('typingName');
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < nameText.length) {
+                typingElement.innerHTML += nameText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 150);
+            } else {
+                // Add cursor after typing is done
+                const cursor = document.createElement('span');
+                cursor.className = 'cursor';
+                cursor.innerHTML = '|';
+                typingElement.appendChild(cursor);
+            }
+        }
+
+        // Start typing after page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 1000);
+        });
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        const emojis = ['💖', '💝', '💕', '💗', '🌸', '✨', '⭐', '🌟'];
+        
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Create falling hearts
+        const heartsFalling = document.getElementById('heartsFalling');
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heartsFalling.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        
+        setInterval(createHeart, 500);
+
+        // Music control
+        const bgMusic = document.getElementById('bgMusic');
+        let musicPlaying = false;
+
+        function toggleMusic() {
+            if (musicPlaying) {
+                bgMusic.pause();
+                document.getElementById('musicControl').textContent = '🔇';
+            } else {
+                bgMusic.play();
+                document.getElementById('musicControl').textContent = '🎵';
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        // Auto play music (with user interaction)
+        document.addEventListener('click', function() {
+            if (!musicPlaying) {
+                bgMusic.play().catch(e => console.log('Autoplay blocked'));
+                musicPlaying = true;
+            }
+        }, { once: true });
+
+        // Navigation
+        let currentSection = 1;
+        const totalSections = 5;
+
+        function nextSection(sectionNum) {
+            document.getElementById(`section${currentSection}`).classList.remove('active');
+            currentSection = sectionNum;
+            document.getElementById(`section${currentSection}`).classList.add('active');
+            document.getElementById(`section${currentSection}`).scrollIntoView({ behavior: 'smooth' });
+            updateDots();
+        }
+
+        // Create navigation dots
+        const navDots = document.getElementById('navDots');
+        for (let i = 1; i <= totalSections; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'dot';
+            if (i === 1) dot.classList.add('active');
+            dot.onclick = () => nextSection(i);
+            navDots.appendChild(dot);
+        }
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index + 1 === currentSection);
+            });
+        }
+
+        // Popup
+        function showPopup() {
+            document.getElementById('popup').classList.add('show');
+        }
+
+        function closePopup() {
+            document.getElementById('popup').classList.remove('show');
+        }
+
+        // Scroll handling
+        let isScrolling;
+        window.addEventListener('scroll', function() {
+            clearTimeout(isScrolling);
+            isScrolling = setTimeout(function() {
+                const sections = document.querySelectorAll('.section');
+                sections.forEach((section, index) => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                        currentSection = index + 1;
+                        updateDots();
+                    }
+                });
+            }, 100);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' && currentSection < totalSections) {
+                nextSection(currentSection + 1);
+            } else if (e.key === 'ArrowUp' && currentSection > 1) {
+                nextSection(currentSection - 1);
+            }
+        });
+    </script>
+</body>
+</html>
